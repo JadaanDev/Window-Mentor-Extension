@@ -1,0 +1,57 @@
+name: Release Window Mentor Extension
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate manifest and JS syntax
+        shell: pwsh
+        run: |
+          $manifest = Get-Content manifest.json -Raw | ConvertFrom-Json
+          Write-Host "Manifest version: $($manifest.version)"
+          foreach ($f in @('src/i18n.js','src/privacy.js','src/favicon-cache.js','src/background.js','src/popup/popup.js')) {
+            node --check $f
+            if ($LASTEXITCODE -ne 0) { exit 1 }
+          }
+
+      - name: Package Extension Zip
+        shell: pwsh
+        run: |
+          ./scripts/pack.ps1
+          Get-ChildItem dist/*.zip
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: "Window Mentor Extension ${{ github.ref_name }} — Official Brave Companion"
+          generate_release_notes: true
+          make_latest: true
+          body: |
+            ## حكيم النوافذ — إضافة المتصفح ${{ github.ref_name }} | Window Mentor Extension
+
+            الإضافة الرسمية لمتصفح **Brave** (والمتصفحات المبنية على Chromium) للربط الفوري مع إضافة **[Window Mentor](https://github.com/JadaanDev/WindowMentor/releases)** على Elgato Stream Deck.
+
+            ### أبرز المزايا | Highlights
+            - **اتصال WebSocket محلي دائم (`<50ms`):** عبر `ws://127.0.0.1:29055/ws/brave` مع اقتران تلقائي وبدون خوادم خارجية.
+            - **نافذة منبثقة رسمية (`Popup`):** باللغة العربية (RTL) والإنجليزية (LTR)، مع زر مباشر لفتح لوحة تحكم حكيم النوافذ (`http://127.0.0.1:29055/#brave`).
+            - **أيقونات المواقع الحقيقية مفعّلة افتراضياً** مع حرية التغيير في الإعدادات (`Real Favicons` / `Monogram` / `Text Only`).
+            - **خصوصية كاملة للتصفح الخفي (Incognito):** مخفي بالكامل افتراضياً مع حرية التخصيص (`Hide` / `Mask` / `Show`) ودرع OBS لحجب النطاقات الحساسة.
+
+            ### التثبيت على Brave | Quick Install
+            1. حمّل ملف `.zip` المرفق أدناه وفك الضغط.
+            2. افتح `brave://extensions` وفعّل **Developer mode**.
+            3. اضغط **Load unpacked** واختر المجلد المستخرج.
+          files: |
+            dist/*.zip
