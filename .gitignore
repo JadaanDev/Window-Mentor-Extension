@@ -1,0 +1,11 @@
+# Packaging & build artifacts
+dist/
+*.zip
+*.crx
+*.pem
+
+# Local editor / OS junk
+.DS_Store
+Thumbs.db
+.vscode/
+node_modules/

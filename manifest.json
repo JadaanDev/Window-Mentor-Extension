@@ -1,0 +1,42 @@
+{
+  "manifest_version": 3,
+  "name": "Window Mentor Extension — حكيم النوافذ",
+  "short_name": "Window Mentor",
+  "version": "1.0.0",
+  "description": "Official Brave/Chromium companion extension for Window Mentor (حكيم النوافذ) on Elgato Stream Deck. Local WebSocket tab, audio, workspace & OBS privacy bridge.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "حكيم النوافذ — Window Mentor Extension",
+    "default_popup": "src/popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "src/background.js",
+    "type": "module"
+  },
+  "permissions": [
+    "tabs",
+    "tabGroups",
+    "windows",
+    "sessions",
+    "storage",
+    "alarms"
+  ],
+  "optional_permissions": [
+    "scripting"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1:29055/*",
+    "ws://127.0.0.1:29055/*"
+  ]
+}

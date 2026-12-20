@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>حكيم النوافذ — Window Mentor Extension</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="accent-bar"></div>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <img src="../../icons/icon48.png" alt="Window Mentor" class="logo" />
+        <div class="brand-text">
+          <h1 id="brandTitle">حكيم النوافذ — إضافة المتصفح</h1>
+          <p id="brandSub">الإضافة الرسمية للربط مع Stream Deck</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="langToggle" class="pill-btn" type="button">EN</button>
+      </div>
+    </header>
+
+    <div class="status-row">
+      <div id="statusBadge" class="status-badge offline">
+        <span class="dot"></span>
+        <span id="statusText">الإضافة غير متصلة</span>
+      </div>
+      <button id="reconnectBtn" class="mini-btn" type="button">إعادة الاتصال</button>
+    </div>
+
+    <!-- Primary Official Dashboard CTA -->
+    <button id="openDashboardBtn" class="dashboard-cta" type="button">
+      <div class="cta-main">
+        <span class="cta-title" id="openDashboardTitle">فتح لوحة تحكم حكيم النوافذ</span>
+        <span class="cta-arrow">↗</span>
+      </div>
+      <span class="cta-sub" id="openDashboardSub">إدارة أزرار Stream Deck وتبويبات Brave والخصوصية</span>
+    </button>
+
+    <!-- Live Counters -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <span class="stat-val" id="statTabs">0</span>
+        <span class="stat-lbl" id="lblTabs">التبويبات</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-val cyan" id="statAudible">0</span>
+        <span class="stat-lbl" id="lblAudible">صوت نشط</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-val amber" id="statGroups">0</span>
+        <span class="stat-lbl" id="lblGroups">المجموعات</span>
+      </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="quick-row">
+      <button id="muteAllBtn" class="quick-btn" type="button">🔇 <span id="lblMuteAll">كتم كل التبويبات</span></button>
+      <button id="hideDomainBtn" class="quick-btn" type="button">🛡️ <span id="lblHideDomain">إخفاء هذا الموقع</span></button>
+    </div>
+
+    <!-- Display Settings (Favicons) -->
+    <section class="card">
+      <h2 id="secDisplay">مظهر أزرار Stream Deck</h2>
+      <label class="field-label" for="faviconMode" id="lblFavicon">أيقونات المواقع (Favicons)</label>
+      <select id="faviconMode" class="select">
+        <option value="real" id="optFavReal">الأيقونات الحقيقية (افتراضي)</option>
+        <option value="monogram" id="optFavMono">شارة الحروف (Monogram)</option>
+        <option value="text" id="optFavText">نص فقط (بدون أيقونة)</option>
+      </select>
+    </section>
+
+    <!-- Privacy & Incognito Settings -->
+    <section class="card">
+      <div class="card-head">
+        <h2 id="secPrivacy">الخصوصية والتصفح الخفي (OBS)</h2>
+        <span class="chip" id="hiddenCountChip">0</span>
+      </div>
+      <label class="field-label" for="incognitoMode" id="lblIncognito">نوافذ التصفح الخفي (Incognito)</label>
+      <select id="incognitoMode" class="select">
+        <option value="hide" id="optIncHide">إخفاء كامل (افتراضي)</option>
+        <option value="mask" id="optIncMask">إخفاء العنوان (Private Tab)</option>
+        <option value="show" id="optIncShow">عرض طبيعي</option>
+      </select>
+
+      <label class="check-row">
+        <input type="checkbox" id="hideIncognitoAudio" />
+        <span id="lblHideIncAudio">إخفاء صوت التصفح الخفي</span>
+      </label>
+      <label class="check-row">
+        <input type="checkbox" id="blockIncognitoCommands" />
+        <span id="lblBlockIncCmds">منع أوامر Stream Deck على الخفي</span>
+      </label>
+      <label class="check-row">
+        <input type="checkbox" id="obsSafeMode" />
+        <span id="lblObsSafe">وضع أمان التسجيل (OBS Safe Mode)</span>
+      </label>
+    </section>
+
+    <!-- Local WebSocket Bridge -->
+    <section class="card">
+      <h2 id="secBridge">الاتصال المحلي (Local WebSocket)</h2>
+      <div class="bridge-grid">
+        <div>
+          <label class="field-label" for="portInput" id="lblPort">المنفذ</label>
+          <input type="number" id="portInput" class="input" min="1024" max="65535" value="29055" />
+        </div>
+        <div class="grow">
+          <label class="field-label" for="tokenInput" id="lblToken">رمز الاقتران</label>
+          <div class="token-row">
+            <input type="password" id="tokenInput" class="input" />
+            <button id="autoPairBtn" class="mini-btn accent" type="button">اقتران</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <footer class="footer">
+      <a href="https://github.com/JadaanDev/WindowMentor" target="_blank" rel="noopener" id="footerLink">مشروع Window Mentor على GitHub ↗</a>
+      <span class="ver">v1.0.0</span>
+    </footer>
+  </div>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
